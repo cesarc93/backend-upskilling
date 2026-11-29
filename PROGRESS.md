@@ -26,8 +26,8 @@
 - [x] implementar los 5 programas prácticos de la Semana 1 separando lógica pura de consola y cubriéndola con pruebas unitarias.
 
 ## Actividades Pendientes
--[x] Aprender los fundamentos de JUnit 5.
--[x] Aprender a utilizar @Test, assertTrue(),assertFalse() y assertEquals().
+- [x] Aprender los fundamentos de JUnit 5;
+- [x] Aprender a utilizar @Test, assertTrue(),assertFalse() y assertEquals().
 
 
 # Progress (day3)
