@@ -1,3 +1,4 @@
+# Week 1 – Java Foundations & Tooling 
 # Día 1
 # W01 - Fundamentos de Java
 
@@ -170,7 +171,7 @@ Porque aislar las reglas o cálculos de la entrada/salida por consola permite pr
 5. ¿Para qué sirve <scope>test</scope> al declarar junit-jupiter en el pom.xml?
 Indica que la dependencia solo es necesaria para compilar y ejecutar las pruebas y no debe incluirse en el artefacto final de producción.
 
-
+#
 # Día 3
 
 ## - Métodos y Sobrecarga (Overloading) en Java
@@ -320,3 +321,104 @@ Un método es una cajita de instrucciones reutilizable que recibe datos, hace un
 En una matriz de r filas y c columnas, ¿qué dimensiones tiene su transpuesta y qué índice ocupa el elemento [r][c]?
 
 ¿Por qué conviene separar la lógica pura de las clases CLI con Scanner al escribir pruebas unitarias en JUnit 5?
+
+#
+#
+# Día 4
+# W01 String	immutability,	string	pool,	StringBuilder ,	wrapper	classes, autoboxing,	text	blocks,	equals	vs	==
+
+## 1. Inmutabilidad de `String` y *String Pool*
+
+En Java, un objeto `String` es **inmutable**: una vez creado en memoria, su secuencia de caracteres no puede modificarse. Si haces `s = s.toUpperCase()`, no mutas el objeto original; creas un **nuevo** `String` y haces que la referencia `s` apunte a él.
+
+### ¿Por qué es inmutable?
+* **Seguridad:** Los `String` se usan en rutas de archivos, conexiones de red, URLs, nombres de clases y parámetros sensibles. Si fueran mutables, podrían alterarse tras validar permisos.
+* **Rendimiento y *String Pool*:** Permitir que múltiples referencias compartan el mismo `String` ahorra memoria.
+* ***Thread-safety* (seguridad en hilos):** Al no cambiar su estado, pueden compartirse entre hilos sin sincronización ni condiciones de carrera por mutación.
+* **Caché de `hashCode()`:** Como el contenido no cambia, su *hash* puede calcularse y reutilizarse con seguridad (clave en estructuras como `HashMap`).
+
+### *String Pool* (o *String Intern Pool*)
+Es un área especial en el *Heap* donde Java almacena literales de `String` para reutilizarlos:
+* `String a = "java";` → busca `"java"` en el *pool*; si no está, lo crea y guarda su referencia.
+* `String b = "java";` → reutiliza exactamente la **misma** instancia del *pool* (`a == b` es `true`).
+* `String c = new String("java");` → fuerza la creación de un **nuevo** objeto en el *Heap* fuera del *pool* (aunque su valor sea `"java"`, `a == c` es `false`). Puedes pedir la referencia del *pool* con `c.intern()`.
+
+---
+
+## 2. `StringBuilder` vs concatenación con `String`
+
+Como `String` es inmutable, concatenar cadenas en un bucle (`resultado += palabra;`) crea un nuevo `String` y copia los caracteres previos en cada iteración, generando un coste cuadrático $O(n^2)$ en tiempo y mucha presión sobre el *Garbage Collector*.
+
+* **`StringBuilder`** es **mutable**: mantiene un arreglo interno (`byte[]` en Java modernos) que crece dinámicamente y modifica el contenido en el lugar (*in-place*), logrando concatenaciones en tiempo lineal amortizado $O(n)$.
+* **Cuándo usar cada uno:**
+  * Concatenaciones simples o en una sola expresión: `+` es claro y el compilador suele optimizarlo.
+  * Bucles, construcción dinámica de textos o cadenas grandes: usa `StringBuilder` (especificando capacidad inicial si conoces el tamaño aproximado).
+  * Entornos multihilo donde se comparta el constructor: considera `StringBuffer` (sincronizado) o estructuras locales por hilo.
+
+```java
+StringBuilder sb = new StringBuilder();
+for (String token : partes) {
+    sb.append(token).append(", ");
+}
+String resultado = sb.toString(); 
+```
+## 3. *Wrapper Classes*, *Autoboxing* / *Unboxing* y trampas comunes
+
+Cada tipo primitivo tiene una clase envolvente (*wrapper*) en `java.lang` para poder tratar valores primitivos como objetos (por ejemplo, dentro de *Generics* o colecciones como `List<Integer>`):
+
+| Primitivo | *Wrapper* | Primitivo | *Wrapper* |
+| :--- | :--- | :--- | :--- |
+| `byte` | `Byte` | `short` | `Short` |
+| `int` | `Integer` | `long` | `Long` |
+| `float` | `Float` | `double` | `Double` |
+| `char` | `Character` | `boolean` | `Boolean` |
+
+* ***Autoboxing*:** conversión automática de primitivo a *wrapper* (`int x = 5; Integer box = x;` → llama internamente a `Integer.valueOf(5)`).
+* ***Unboxing*:** conversión automática de *wrapper* a primitivo (`int y = box;` → llama a `box.intValue()`).
+
+### Trampas frecuentes
+1. **`NullPointerException` en *unboxing*:** si un `Integer` es `null` y se hace *unboxing* (por ejemplo, al asignarlo a un `int` o compararlo con `<`/`>`), Java lanza `NullPointerException`.
+2. **Caché de *wrappers* y `==`:** `Integer.valueOf(i)` cachea valores en el rango `[-128, 127]` por defecto. Por eso `Integer.valueOf(100) == Integer.valueOf(100)` puede dar `true`, pero `Integer.valueOf(200) == Integer.valueOf(200)` da `false` (son dos objetos distintos). **Usa siempre `.equals()`** para comparar *wrappers*.
+3. **Coste oculto en bucles:** hacer *autoboxing* y *unboxing* millones de veces dentro de un bucle crea muchos objetos innecesarios.
+
+---
+
+## 4. *Text Blocks* (Java 17)
+
+Introducidos como característica estándar en Java 15 (y parte de Java 17 LTS), los *text blocks* permiten escribir cadenas multilínea de forma legible sin tener que escapar saltos de línea (`\n`) ni concatenar con `+`:
+```` java 
+String json = """
+{
+"service": "backend-upskilling",
+"day": 4
+}
+""";
+````
+
+* Delimitados por tres comillas dobles (`"""`), seguidas obligatoriamente de un salto de línea antes del contenido.
+* El compilador elimina automáticamente la indentación accidental común según la posición de las comillas de cierre (`"""`).
+* Siguen siendo instancias de `java.lang.String` (inmutables y compatibles con métodos como `.formatted(...)` o `.stripIndent()`).
+
+## 5. `==` vs `.equals()`
+
+| Aspecto | `==` | `.equals(Object obj)` |
+| :--- | :--- | :--- |
+| **¿Qué compara?** | Si dos variables apuntan a la **misma referencia** en memoria (mismo objeto) o si dos primitivos tienen el mismo valor. | La **equivalencia lógica / de contenido** según la implementación de la clase (en `String`, compara carácter por carácter). |
+| **En primitivos** | Compara valor (`5 == 5` → `true`). | No aplica (los primitivos no tienen métodos). |
+| **En objetos (`String`, `Integer`)** | Compara identidad de referencia. | Compara contenido/valor. |
+| **Riesgo de `null`** | Nunca lanza NPE por sí solo. | Lanza `NullPointerException` si se invoca sobre una referencia `null` (`str.equals("a")`). |
+
+
+# Nota Feynman (Día 4)
+Un String no se modifica después de su creación. Para construir textos largos dentro de un bucle, se recomienda utilizar StringBuilder. Asimismo, para comparar si dos textos tienen el mismo contenido, se debe utilizar el método `.equals()` en lugar del operador `==`.
+
+## Preguntas de repaso
+¿Por qué new String("abc") == "abc" es false?
+
+¿Qué ocurre en memoria al concatenar un String dentro de un for de 10,000 vueltas?
+
+¿Por qué Integer a = 127, b = 127; a == b puede comportarse distinto que con 200?
+
+¿Cuándo puede lanzar NullPointerException el unboxing automático?
+
+¿Cómo decide un text block qué espacios en blanco iniciales quitar de cada línea?

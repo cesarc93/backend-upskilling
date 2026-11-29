@@ -51,14 +51,11 @@
 
 ## Objetivo
 - [ ] Dominar inmutabilidad de `String`, *String Pool*, `StringBuilder`, *wrapper classes*, *autoboxing*, *text blocks* y `equals` vs `==`.
-- [ ] Implementar `StringKata` (palíndromo, anagrama, contador de palabras, cifrado César, compresión de cadenas y contador de vocales) con sus pruebas unitarias en JUnit 5.
+- [X] Implementar `StringKata` (palíndromo, anagrama, contador de palabras, cifrado César, compresión de cadenas y contador de vocales) con sus pruebas unitarias en JUnit 5.
 
 ## Actividades completadas
-- [ ] Estudiar teoría del Día 4 y tomar notas en `docs/notes/w01-notes.md`.
-- [ ] Implementar la clase `StringKata` con los ejercicios prácticos del día.
-- [ ] Separar la lógica pura de la entrada/salida en consola (`Scanner`) si aplica.
+- [X] Estudiar teoría del Día 4 y tomar notas en `docs/notes/w01-notes.md`.
+- [X] Implementar la clase `StringKata` con los ejercicios prácticos del día.
+- [X] Separar la lógica pura de la entrada/salida en consola (`Scanner`) si aplica.
+- [X] Escribir y ejecutar pruebas unitarias en JUnit 5 para `StringKata`.
 
-## Actividades pendientes
-- [ ] Escribir y ejecutar pruebas unitarias en JUnit 5 para `StringKata`.
-- [ ] Verificar compilación y pruebas en verde con `mvn -B -ntp verify`.
-- [ ] Hacer `commit` y `push`, actualizar `README.md`, redactar nota tipo *Feynman* y 5 preguntas de repaso.

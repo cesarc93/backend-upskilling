@@ -6,3 +6,6 @@
 ## Día 2
 
 **Control de flujo y pruebas unitarias:** Implementé los ejercicios de control de flujo en Java junto con la lectura por consola con `Scanner`, separando la lógica pura de la interacción por CLI para probarla de forma automatizada con JUnit 5. Lo más complicado fue aprender a diseñar clases de lógica aisladas de la consola, a validar casos normales y de error en pruebas unitarias. Aprendí a usar los comandos principales de Maven (`validate`, `test`, `package` y `verify`) junto con la configuración de `junit-jupiter` en el `pom.xml`.*.
+
+## Día 3
+**Arreglos, matrices y recursividad:** Construí ArrayUtils (con reverse, rotateRight, rotateLeft, max sobrecargado para int[] y double[], y mergeSorted), MatrixUtils (con sum y transpose), RecursionUtils (con factorial, fibonacci, power y gcd), además de Day3Cli con Scanner y sus pruebas unitarias en JUnit 5. Aprendí a manejar índices y límites en arreglos 1D y 2D, a normalizar rotaciones, a diseñar casos base y recursivos evitando StackOverflowError, y a validar entradas como valores null, arreglos vacíos y matrices irregulares. Lo que me falta por reforzar es revisar casos límite de desbordamiento (overflow), así como seguir practicando recursividad antes de entrar al bloque de DSA.
