@@ -59,3 +59,12 @@
 - [X] Separar la lógica pura de la entrada/salida en consola (`Scanner`) si aplica.
 - [X] Escribir y ejecutar pruebas unitarias en JUnit 5 para `StringKata`.
 
+# Progress (day5)
+
+## Objetivo
+- [ ] Consolidar los fundamentos de Java de la Semana 1, practicar depuración en el IDE y autoevaluar conceptos clave (`==` vs `equals`, *stack* vs *heap*, *pass-by-value*)
+- [ ] Construir el mini-proyecto *Student Grade Manager* por consola con pruebas unitarias para cerrar la Semana 1.
+
+## Actividades completadas
+- [x] Repasar los temas de la Semana 1 y practicar depuración en IntelliJ (*breakpoints*, *watches*, *step-through* y lectura de *stack traces*)
+- [ ] Implementar *Student Grade Manager* (arreglos, métodos, validación de entradas y estadísticas) con su suite de pruebas.

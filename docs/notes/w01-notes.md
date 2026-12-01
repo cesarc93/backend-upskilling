@@ -422,3 +422,117 @@ Un String no se modifica después de su creación. Para construir textos largos 
 ¿Cuándo puede lanzar NullPointerException el unboxing automático?
 
 ¿Cómo decide un text block qué espacios en blanco iniciales quitar de cada línea?
+
+# Día 5
+# **Depuración de código con IntelliJ IDEA (Debugger)**
+
+La **depuración (debugging)** es el proceso de detectar, analizar y corregir errores en un programa. Permite controlar la ejecución del código, observar los valores de las variables y comprender por qué un programa no se comporta como se esperaba.
+
+IntelliJ IDEA cuenta con un depurador que permite detener, inspeccionar y avanzar por el código durante su ejecución.
+
+## **Conceptos principales**
+
+### **1. Breakpoints (puntos de interrupción)**
+
+Son marcas que se colocan en una línea de código para detener temporalmente la ejecución del programa cuando llega a ella.
+
+- Permiten inspeccionar el estado del programa en un punto específico.
+- Se colocan desde el margen izquierdo del editor.
+- Facilitan identificar dónde comienza un comportamiento incorrecto.
+
+### **2. Variables**
+
+Son los datos que el programa utiliza y almacena durante su ejecución.
+
+- El depurador permite observar sus valores actuales.
+- Permite comprobar cómo cambian conforme se ejecutan las instrucciones.
+- Ayuda a identificar valores incorrectos.
+
+### **3. Watches**
+
+Son expresiones o variables que seleccionas para vigilar durante la depuración.
+
+- Permiten monitorear valores específicos.
+- Pueden evaluar expresiones, operaciones y condiciones.
+- Son útiles para verificar cálculos y resultados.
+
+Diferencia: Variables muestra los valores disponibles en el contexto actual; Watches permite seleccionar específicamente qué expresiones deseas observar.
+
+### **4. Step-through (ejecución paso a paso)**
+
+Permite avanzar por el código de manera controlada para comprender el flujo de ejecución.
+
+| Acción                | Función                                                                             |
+| --------------------- | ----------------------------------------------------------------------------------- |
+| Step Over (F8)        | Ejecuta la línea actual y avanza a la siguiente sin entrar a los métodos invocados. |
+| Step Into (F7)        | Entra en un método para inspeccionar su ejecución interna.                          |
+| Step Out (Shift + F8) | Termina la ejecución del método actual y regresa a quien lo llamó.                  |
+| Run to Cursor         | Ejecuta el programa hasta la línea donde se encuentra el cursor.                    |
+
+### **5. Stack traces (rastreo de la pila de ejecución)**
+
+Es un registro de las llamadas involucradas cuando ocurre una excepción o se genera un rastreo de ejecución.
+
+Permite identificar:
+
+- El tipo de excepción.
+- El archivo y la línea donde se señala el problema.
+- Los métodos involucrados.
+- La secuencia de llamadas que condujo al error.
+
+Importancia: ayuda a localizar el origen de los errores y a reconstruir el flujo de ejecución del programa.
+
+## **Flujo básico de depuración**
+
+1. Ejecutar el programa en modo **Debug**.
+2. Colocar **breakpoints** en las líneas que se desean analizar.
+3. Inspeccionar las **variables** y agregar **watches**.
+4. Avanzar utilizando **Step Over, Step Into y Step Out**.
+5. Analizar los **stack traces** si ocurre una excepción.
+6. Identificar, corregir y comprobar el error.
+
+**Objetivo:** aprender a identificar y analizar errores de manera autónoma, comprendiendo cómo se ejecuta el código, cómo cambian los datos y dónde se origina un comportamiento inesperado, utilizando las herramientas del depurador de IntelliJ IDEA.
+
+## **Pass-by-value en Java (tipos primitivos)**
+
+Java utiliza **Pass-by-value**, lo que significa que al pasar una variable a un método, se envía una copia de su valor, no la variable original.
+
+**Ejemplo:**
+
+```
+int numero = 10;
+
+modificar(numero);
+
+System.out.println(numero); // 10
+
+public static void modificar(int valor) {
+    valor = 50;
+}
+```
+
+Aunque modificamos `valor` dentro del método, `numero` conserva su valor original (`10`), porque son variables independientes.
+
+**¿Cómo modificar el valor original?**
+
+Utilizando `return` para devolver el nuevo valor y reasignarlo:
+
+```
+int numero = 10;
+
+numero = modificar(numero);
+
+System.out.println(numero); // 50
+
+public static int modificar(int valor) {
+    valor = 50;
+    return valor;
+}
+```
+
+**Conclusión:**
+
+- Java siempre utiliza Pass-by-value.
+- Los tipos primitivos pasan una copia de su valor.
+- Modificar la copia no afecta a la variable original.
+- Para actualizar una variable primitiva desde un método, podemos devolver el nuevo valor con `return` y reasignarlo.
