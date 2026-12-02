@@ -62,9 +62,22 @@
 # Progress (day5)
 
 ## Objetivo
-- [ ] Consolidar los fundamentos de Java de la Semana 1, practicar depuración en el IDE y autoevaluar conceptos clave (`==` vs `equals`, *stack* vs *heap*, *pass-by-value*)
-- [ ] Construir el mini-proyecto *Student Grade Manager* por consola con pruebas unitarias para cerrar la Semana 1.
+- [x] Consolidar los fundamentos de Java de la Semana 1, practicar depuración en el IDE y autoevaluar conceptos clave (`==` vs `equals`, *stack* vs *heap*, *pass-by-value*)
+- [x] Construir el mini-proyecto *Student Grade Manager* por consola con pruebas unitarias para cerrar la Semana 1.
 
 ## Actividades completadas
 - [x] Repasar los temas de la Semana 1 y practicar depuración en IntelliJ (*breakpoints*, *watches*, *step-through* y lectura de *stack traces*)
-- [ ] Implementar *Student Grade Manager* (arreglos, métodos, validación de entradas y estadísticas) con su suite de pruebas.
+- [x] Implementar *Student Grade Manager* (arreglos, métodos, validación de entradas y estadísticas) con su suite de pruebas.
+
+
+# Progress (día 6)
+## Objetivo
+- [ ] Dominar los fundamentos de diseño de clases en Java: constructores, `this`, `static`, encapsulamiento, modificadores de acceso y organización por paquetes
+- [ ] Modelar 3 clases de dominio (`BankAccount`, `Book` y `Customer`) aplicando buenas prácticas de OOP y cubrirlas con pruebas unitarias en JUnit 5
+
+## Actividades completadas
+- [x] Preparar el módulo `phase-1-java/w02-oop-exceptions` en Maven, registrarlo en el `pom.xml` padre y crear `docs/notes/w02-notes.md`
+- [x] Estudiar y tomar apuntes sobre clases, objetos, constructores, `this`, `static`, encapsulamiento, modificadores de acceso y paquetes
+- [x] Realizar ejercicios prácticos sobre visibilidad entre paquetes, uso de `this` y constructores sobrecargados
+- [ ] Escribir y ejecutar pruebas unitarias con JUnit 5 para las 3 clases de dominio (incluyendo casos límite e inválidos)
+- [ ] Realizar prueba de depuración a propósito y analizar el *stacktrace*

@@ -536,3 +536,6 @@ public static int modificar(int valor) {
 - Los tipos primitivos pasan una copia de su valor.
 - Modificar la copia no afecta a la variable original.
 - Para actualizar una variable primitiva desde un método, podemos devolver el nuevo valor con `return` y reasignarlo.
+#
+## Nota Feynman
+Java ejecuta *bytecode* compilado en la JVM usando tipos primitivos y referencias a objetos. Separar la lógica pura de la entrada por consola permite probar el comportamiento automáticamente sin teclear valores a mano cada vez. Depurar con *breakpoints* muestra qué contienen realmente las variables en cada paso en lugar de adivinar solo por la salida.

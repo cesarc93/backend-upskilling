@@ -54,7 +54,7 @@ public class GradeManagerCli {
     }
 
     private void handleCountPassed(Scanner scanner) {
-        double notaminima = readDouble(scanner, "Nota minima aprobatoria (6): ");
+        double notaminima = readDouble(scanner, "Nota minima aprobatoria: ");
         int passed = service.countPassed(notaminima);
         System.out.println("Aprobados: " + passed + " de " + service.size());
     }

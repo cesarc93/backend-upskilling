@@ -46,5 +46,6 @@
 
     <modules>
         <module>phase-1-java/w01-java-foundations</module>
+        <module>phase-1-java/w02-oop-exceptions</module>
     </modules>
 </project>
