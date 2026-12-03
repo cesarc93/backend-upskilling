@@ -72,7 +72,7 @@
 
 # Progress (día 6)
 ## Objetivo
-- [ ] Dominar los fundamentos de diseño de clases en Java: constructores, `this`, `static`, encapsulamiento, modificadores de acceso y organización por paquetes
+- [x] Dominar los fundamentos de diseño de clases en Java: constructores, `this`, `static`, encapsulamiento, modificadores de acceso y organización por paquetes
 - [ ] Modelar 3 clases de dominio (`BankAccount`, `Book` y `Customer`) aplicando buenas prácticas de OOP y cubrirlas con pruebas unitarias en JUnit 5
 
 ## Actividades completadas

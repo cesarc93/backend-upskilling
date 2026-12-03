@@ -1,4 +1,4 @@
-package com.upskilling.w02;
+package com.upskilling.w02.day06;
 
 import java.util.Objects;
 
@@ -14,7 +14,7 @@ public class BankAccount {
         this.accountNumber = validateNotBlank(accountNumber, "Account number must not be null or blank");
         this.ownerId = validateNotBlank(ownerId, "Owner id must not be null or blank");
         validatePositiveOrZero(initialBalance, "Initial balance must not be negative");
-        this.balance = initialBalance;
+        balance = initialBalance;
         totalAccountsCreated++;
     }
 
@@ -22,7 +22,7 @@ public class BankAccount {
         return totalAccountsCreated;
     }
 
-    public static String formatAccountSummary(BankAccount account) {
+    public static String AccountSummary(BankAccount account) {
         if (account == null) {
             throw new IllegalArgumentException("Account must not be null");
         }

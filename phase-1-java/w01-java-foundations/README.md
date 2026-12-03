@@ -19,7 +19,3 @@
 - **Lo que aprendí:** Cómo estructurar módulos en Maven, separar la lógica pura del dominio de la entrada/salida por consola con `Scanner` para facilitar las pruebas en JUnit 5 y depurar código con *breakpoints*, *watches* y *stack traces*. 
 - **Lo que fue más difícil:** Comprender MAVEN  y su relación con JUnti5, además de poner en práctica las pruebas unitarias con el uso de las aserciones y mantener las pruebas deterministas al separar la interacción en consola de la lógica principal.
 
-## Día 6 --REVISAR
-**Clases, objetos, encapsulamiento y modificadores:** Construí las clases de dominio `Customer` (con campos `final` y validación en constructores y setters), `Book` (con constructores sobrecargados usando `this` y métodos de estado `borrow` y `returnBook`) y `BankAccount` (con contador `static` de cuentas creadas, método utilitario `static` y operaciones protegidas `deposit` y `withdraw`), junto con sus pruebas unitarias en JUnit 5 (`CustomerTest`, `BookTest` y `BankAccountTest`). Aprendí a proteger el estado interno de los objetos ocultando atributos con `private`, cuándo conviene mantener atributos inmutables frente a mutables, cómo usar `this` y `static` adecuadamente, y cómo implementar `equals`, `hashCode` y `toString` basados en identidad de negocio. Lo que me falta por reforzar es modelar reglas de negocio más complejas entre múltiples objetos y preparar el dominio para reemplazar las excepciones estándar por excepciones personalizadas en el Día 9.
-
-# revisar dia 6 redacción

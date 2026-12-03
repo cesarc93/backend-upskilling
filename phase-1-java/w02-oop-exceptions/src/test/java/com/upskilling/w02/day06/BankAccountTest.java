@@ -1,4 +1,4 @@
-package com.upskilling.w02;
+package com.upskilling.w02.day06;
 
 import org.junit.jupiter.api.Test;
 
@@ -10,7 +10,7 @@ class BankAccountTest {
 
     @Test
     void shouldDepositAndWithdrawWithinBalance() {
-        BankAccount account = new BankAccount("ACC-100", "CUST-1", 500.0);
+        BankAccount account = new BankAccount("ACC-100", "CLIENT1", 500.0);
 
         account.deposit(250.0);
         assertEquals(750.0, account.getBalance(), 0.0001);
@@ -22,28 +22,28 @@ class BankAccountTest {
     @Test
     void shouldIncrementStaticAccountCounter() {
         int before = BankAccount.getTotalAccountsCreated();
-        new BankAccount("ACC-201", "CUST-2", 100.0);
-        new BankAccount("ACC-202", "CUST-3", 0.0);
+        new BankAccount("ACC-201", "CLIENT2", 100.0);
+        new BankAccount("ACC-202", "CLIENT3", 0.0);
 
         assertTrue(BankAccount.getTotalAccountsCreated() >= before + 2);
     }
 
     @Test
     void shouldFormatAccountSummaryUsingStaticUtility() {
-        BankAccount account = new BankAccount("ACC-300", "CUST-9", 120.5);
-        String summary = BankAccount.formatAccountSummary(account);
+        BankAccount account = new BankAccount("ACC-300", "CLIENT4", 120.5);
+        String summary = BankAccount.AccountSummary(account);
 
         assertTrue(summary.contains("ACC-300"));
-        assertTrue(summary.contains("CUST-9"));
+        assertTrue(summary.contains("CLIENT4"));
         assertTrue(summary.contains("120.5"));
-        assertThrows(IllegalArgumentException.class, () -> BankAccount.formatAccountSummary(null));
+        assertThrows(IllegalArgumentException.class, () -> BankAccount.AccountSummary(null));
     }
 
     @Test
     void shouldRejectInvalidAmountsAndInsufficientFunds() {
-        BankAccount account = new BankAccount("ACC-400", "CUST-4", 100.0);
+        BankAccount account = new BankAccount("ACC-400", "CLIENT5", 100.0);
 
-        assertThrows(IllegalArgumentException.class, () -> new BankAccount("ACC-401", "CUST-4", -10.0));
+        assertThrows(IllegalArgumentException.class, () -> new BankAccount("ACC-401", "CLIENT5", -10.0));
         assertThrows(IllegalArgumentException.class, () -> account.deposit(0.0));
         assertThrows(IllegalArgumentException.class, () -> account.deposit(-50.0));
         assertThrows(IllegalArgumentException.class, () -> account.withdraw(0.0));

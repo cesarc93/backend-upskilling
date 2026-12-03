@@ -1,4 +1,4 @@
-package com.upskilling.w02;
+package com.upskilling.w02.day06;
 
 import java.util.Objects;
 

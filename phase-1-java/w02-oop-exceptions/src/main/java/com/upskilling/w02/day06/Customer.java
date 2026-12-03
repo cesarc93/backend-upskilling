@@ -1,4 +1,4 @@
-package com.upskilling.w02;
+package com.upskilling.w02.day06;
 
 import java.util.Objects;
 
@@ -55,7 +55,7 @@ public class Customer {
     @Override
     public boolean equals(Object o) {
         if (this == o) return true;
-        if (!(o instanceof Customer other)) return false;
+        if (!(o instanceof Customer other)) return false;// Rechaza objetos nulos o que no sean Customer; si sí lo es, lo asigna a 'other'
         return Objects.equals(id, other.id);
     }
 

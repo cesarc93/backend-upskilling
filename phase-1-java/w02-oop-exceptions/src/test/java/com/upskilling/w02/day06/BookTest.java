@@ -1,4 +1,4 @@
-package com.upskilling.w02;
+package com.upskilling.w02.day06;
 
 import org.junit.jupiter.api.Test;
 
@@ -12,17 +12,17 @@ class BookTest {
 
     @Test
     void shouldCreateAvailableBookByDefault() {
-        Book book = new Book(" 978-0134685991 ", " Effective Java ", " Joshua Bloch ");
+        Book book = new Book(" 978-0134685991 ", " libro1 ", "autor_a");
 
         assertEquals("978-0134685991", book.getIsbn());
-        assertEquals("Effective Java", book.getTitle());
-        assertEquals("Joshua Bloch", book.getAuthor());
+        assertEquals("libro1", book.getTitle());
+        assertEquals("autor_a", book.getAuthor());
         assertTrue(book.isAvailable());
     }
 
     @Test
     void shouldBorrowAndReturnBookUpdatingAvailability() {
-        Book book = new Book("978-0132350884", "Clean Code", "Robert C. Martin");
+        Book book = new Book("978-0132350884", "libro2", "autor_b");
 
         book.borrow();
         assertFalse(book.isAvailable());
@@ -33,25 +33,25 @@ class BookTest {
 
     @Test
     void shouldThrowWhenBorrowingUnavailableOrReturningAvailableBook() {
-        Book borrowedBook = new Book("978-0132350884", "Clean Code", "Robert C. Martin", false);
+        Book borrowedBook = new Book("978-0132350884", "libro2", "autor_b", false);
         assertThrows(IllegalStateException.class, borrowedBook::borrow);
 
-        Book availableBook = new Book("978-0132350884", "Clean Code", "Robert C. Martin", true);
+        Book availableBook = new Book("978-0132350884", "libro2", "autor_b", true);
         assertThrows(IllegalStateException.class, availableBook::returnBook);
     }
 
     @Test
     void shouldCompareBooksByIsbnAndRejectBlankFields() {
-        Book b1 = new Book("ISBN-1", "Title A", "Author A");
-        Book b2 = new Book("ISBN-1", "Title B", "Author B");
-        Book b3 = new Book("ISBN-2", "Title A", "Author A");
+        Book b1 = new Book("ISBN-1", "Titulo A", "Autor A");
+        Book b2 = new Book("ISBN-1", "Titulo B", "Autor B");
+        Book b3 = new Book("ISBN-2", "Titulo A", "Autor A");
 
         assertEquals(b1, b2);
         assertEquals(b1.hashCode(), b2.hashCode());
         assertNotEquals(b1, b3);
 
-        assertThrows(IllegalArgumentException.class, () -> new Book("", "Title", "Author"));
-        assertThrows(IllegalArgumentException.class, () -> new Book("ISBN-1", "  ", "Author"));
-        assertThrows(IllegalArgumentException.class, () -> new Book("ISBN-1", "Title", null));
+        assertThrows(IllegalArgumentException.class, () -> new Book("", "Titulo", "Autor"));
+        assertThrows(IllegalArgumentException.class, () -> new Book("ISBN-1", "  ", "Autor"));
+        assertThrows(IllegalArgumentException.class, () -> new Book("ISBN-1", "Titulo", null));
     }
 }
