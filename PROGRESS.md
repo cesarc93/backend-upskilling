@@ -73,11 +73,23 @@
 # Progress (día 6)
 ## Objetivo
 - [x] Dominar los fundamentos de diseño de clases en Java: constructores, `this`, `static`, encapsulamiento, modificadores de acceso y organización por paquetes
-- [ ] Modelar 3 clases de dominio (`BankAccount`, `Book` y `Customer`) aplicando buenas prácticas de OOP y cubrirlas con pruebas unitarias en JUnit 5
+- [x] Modelar 3 clases de dominio (`BankAccount`, `Book` y `Customer`) aplicando buenas prácticas de OOP y cubrirlas con pruebas unitarias en JUnit 5
 
 ## Actividades completadas
 - [x] Preparar el módulo `phase-1-java/w02-oop-exceptions` en Maven, registrarlo en el `pom.xml` padre y crear `docs/notes/w02-notes.md`
 - [x] Estudiar y tomar apuntes sobre clases, objetos, constructores, `this`, `static`, encapsulamiento, modificadores de acceso y paquetes
 - [x] Realizar ejercicios prácticos sobre visibilidad entre paquetes, uso de `this` y constructores sobrecargados
-- [ ] Escribir y ejecutar pruebas unitarias con JUnit 5 para las 3 clases de dominio (incluyendo casos límite e inválidos)
-- [ ] Realizar prueba de depuración a propósito y analizar el *stacktrace*
+- [x] Escribir y ejecutar pruebas unitarias con JUnit 5 para las 3 clases de dominio (incluyendo casos límite e inválidos)
+
+# Progress (Día 7)
+## Objetivo
+- [ ] Dominar herencia (`extends`), `super`, sobrescritura (*overriding*) vs. sobrecarga (*overloading*), polimorfismo, clases abstractas y métodos heredados de `Object` (`toString`, `equals`, `hashCode`)
+- [x] Implementar los módulos/jerarquías de `Figura` y `Nómina` (`Empleado`, `Gerente`, `Desarrollador`) aplicando buenas prácticas de OOP y cubriéndolos con pruebas unitarias en JUnit 5
+
+## Actividades completadas
+- [x] Implementar la jerarquía `Figura` (cálculo de área y perímetro con subclases concretas y validación de dimensiones)
+- [x] Implementar la jerarquía `nómina` (`Empleado` como clase base con subclases `Gerente` y `Desarrollador`)
+- [x] Escribir y ejecutar pruebas unitarias en JUnit 5 para `Figura` y `Nómina`, incluyendo la verificación del contrato `equals`/`hashCode`
+
+# Progress (Día 8)
+

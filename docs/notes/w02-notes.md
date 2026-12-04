@@ -75,3 +75,26 @@ Son mecanismos que permiten organizar clases e interfaces relacionadas dentro de
 
 # Nota Feynman — Día 6 (Clases, Objetos y Encapsulamiento)
    Una clase es como el molde o plano de algo del mundo real, y un objeto es cada pieza individual que fabricas usando ese molde. Al crear un objeto, el constructor se encarga de armarlo con datos válidos desde el primer momento, mientras que las reglas de acceso esconden sus partes internas para que nadie las modifique a la fuerza desde afuera. En lugar de dejar que cualquiera cambie el estado del objeto libremente, solo permitimos hacerlo a través de acciones seguras que revisan que todo tenga sentido. Por último, los elementos compartidos pertenecen al molde completo y no a una sola pieza, permitiendo llevar conteos generales o herramientas comunes sin fabricar objetos extra.
+
+# Día 7
+## Resumen general para estudiar
+
+| Concepto | Significado clave |
+|---|---|
+| Herencia | Una clase adquiere características de otra. |
+| `extends` | Permite establecer la herencia entre clases. |
+| `super` | Permite acceder a constructores y miembros de la clase padre. |
+| Overriding | Una clase hija redefine un método heredado. |
+| Overloading | Una clase tiene varios métodos con el mismo nombre y diferentes parámetros. |
+| Polimorfismo | Un mismo tipo de referencia permite trabajar con diferentes tipos de objetos. |
+| Runtime Polymorphism | El método sobrescrito se selecciona según el objeto real en tiempo de ejecución. |
+| Clase abstracta | Clase que no puede instanciarse directamente y puede declarar métodos abstractos. |
+| Clase concreta | Clase que puede instanciarse. |
+| `Object` | Clase raíz de la jerarquía de clases de Java. |
+| `toString()` | Representación textual de un objeto. |
+| `equals()` | Comparación lógica entre objetos. |
+| `hashCode()` | Código hash de un objeto. <br/>|
+
+
+# Nota Feynman — Día 7 (Herencia, Polimorfismo y Contrato Object)
+   La herencia permite crear tipos especializados a partir de una base común, evitando repetir las mismas reglas y datos en cada clase nueva. Con las clases abstractas definimos un molde incompleto que obliga a cada variante a resolver sus propios detalles a su manera, mientras que el polimorfismo nos deja tratar a todas esas variantes bajo un mismo nombre y que cada una responda según lo que realmente es. Por último, redefinir cómo se comparan y se identifican los objetos asegura que dos instancias con los mismos datos esenciales se reconozcan como equivalentes en cualquier lista o colección.

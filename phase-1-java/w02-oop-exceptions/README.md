@@ -6,3 +6,7 @@
 Lo que más se me dificultó fue comprender para qué sirven `equals()`, `hashCode()` y `toString()`, y cómo sobrescribirlos correctamente. Lo que me falta por reforzar es modelar reglas de negocio más complejas entre múltiples objetos.
 
 ## Día 7
+**Herencia, polimorfismo, clases abstractas y métodos de `Object`:** 
+Construí dos jerarquías de dominio dentro de `w02-oop-exceptions`: el módulo de figuras (`Figura` como clase abstracta con `Circulo` y `Rectangulo`) y el módulo de nómina (`X_Empleado` con las subclases `X_Gerente` y `X_Desarrollador`), junto con sus respectivas pruebas unitarias en JUnit 5 (`FiguraTest` y `X_NominaTest`). Aprendí a reutilizar validaciones y constructores de la clase padre con `super`, a aplicar polimorfismo sobre colecciones de tipos base, a distinguir entre sobrescritura y sobrecarga. Lo que más se me complicó fue a implementar y verificar el contrato de `equals`, `hashCode` y `toString`. Lo que me falta por reforzar es cuidar la simetría de `equals` en jerarquías con herencia.
+
+
