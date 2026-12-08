@@ -57,10 +57,10 @@ public class X_Desarrollador  extends X_Empleado{
     }
 }
 
-/*void deberiaCalcularSalarioTotalDeEmpleadoBase()
-void deberiaCalcularSalarioTotalDeGerenteConBono()
-void deberiaCalcularSalarioTotalDeDesarrolladorConHorasExtra()
-void deberiaCalcularNominaTotalConPolimorfismo()
+/*
+
+
+
 void deberiaRechazarDatosInvalidosEnNomina()
 void deberiaCumplirContratoEqualsYHashCodeEnGerenteYDesarrollador()
 

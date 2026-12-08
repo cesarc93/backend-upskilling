@@ -73,7 +73,7 @@ Son mecanismos que permiten organizar clases e interfaces relacionadas dentro de
 
 **Consejo para tus apuntes:** procura recordar especialmente las diferencias entre clase y objeto, `this` y `static`, y los cuatro niveles de acceso. Son conceptos fundamentales para trabajar con POO en Java.
 
-# Nota Feynman — Día 6 (Clases, Objetos y Encapsulamiento)
+## Nota Feynman — Día 6 (Clases, Objetos y Encapsulamiento)
    Una clase es como el molde o plano de algo del mundo real, y un objeto es cada pieza individual que fabricas usando ese molde. Al crear un objeto, el constructor se encarga de armarlo con datos válidos desde el primer momento, mientras que las reglas de acceso esconden sus partes internas para que nadie las modifique a la fuerza desde afuera. En lugar de dejar que cualquiera cambie el estado del objeto libremente, solo permitimos hacerlo a través de acciones seguras que revisan que todo tenga sentido. Por último, los elementos compartidos pertenecen al molde completo y no a una sola pieza, permitiendo llevar conteos generales o herramientas comunes sin fabricar objetos extra.
 
 # Día 7
@@ -96,5 +96,32 @@ Son mecanismos que permiten organizar clases e interfaces relacionadas dentro de
 | `hashCode()` | Código hash de un objeto. <br/>|
 
 
-# Nota Feynman — Día 7 (Herencia, Polimorfismo y Contrato Object)
+## Nota Feynman — Día 7 (Herencia, Polimorfismo y Contrato Object)
    La herencia permite crear tipos especializados a partir de una base común, evitando repetir las mismas reglas y datos en cada clase nueva. Con las clases abstractas definimos un molde incompleto que obliga a cada variante a resolver sus propios detalles a su manera, mientras que el polimorfismo nos deja tratar a todas esas variantes bajo un mismo nombre y que cada una responda según lo que realmente es. Por último, redefinir cómo se comparan y se identifican los objetos asegura que dos instancias con los mismos datos esenciales se reconozcan como equivalentes en cualquier lista o colección.
+
+# Día 08 - Interfaces en JAVA, Composición sobre herencia, enum con comportamientos y clases anidadas.
+Interfaces modernas
+- default: proporciona una implementación predeterminada.
+- static: permite definir métodos pertenecientes a la interfaz.
+- private: permite reutilizar código internamente.
+
+Composición sobre herencia
+- Permite combinar objetos para construir funcionalidades.
+- Utiliza relaciones de tipo «tiene un».
+- Favorece la flexibilidad y la separación de responsabilidades.
+- Puede utilizar interfaces y delegación.
+
+Enums y clases anidadas
+- Los enum pueden tener atributos, constructores y métodos.
+- Cada constante representa una instancia específica.
+- Las clases anidadas permiten agrupar tipos relacionados.
+- Existen clases internas, estáticas, locales y anónimas.
+
+Records
+- Simplifican la creación de clases destinadas a almacenar datos.
+- Generan automáticamente constructor, accesores y métodos habituales.
+- Son superficialmente inmutables.
+- No pueden extenderse, pero pueden implementar interfaces.
+
+## NOTA FEYNMAN
+Un record es como un recibo impreso: una vez que lo creas con sus datos, ya no se puede tachar ni cambiar, así que cualquier cálculo nuevo genera un recibo distinto. Un enum con comportamiento es como un semáforo inteligente que no solo muestra en qué luz está, sino que también sabe a qué color puede cambiar después. En lugar de que un objeto herede todo de un padre rígido, la composición permite armarlo como piezas de LEGO intercambiables que cumplen un mismo acuerdo (una interfaz), guardando pequeñas estructuras auxiliares adentro cuando solo tienen sentido en ese contexto.

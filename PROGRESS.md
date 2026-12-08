@@ -93,3 +93,11 @@
 
 # Progress (Día 8)
 
+## Objetivo
+- [] Dominar interfaces en Java moderno (`default`, `static`, `private`), composición sobre herencia, *enums* con comportamiento, *nested classes* y `records`.
+- [x] Implementar el sistema de pagos con patrón Strategy vía interfaces, el objeto de valor inmutable `Money` y el *enum* `OrderStatus` con sus pruebas unitarias en JUnit 5.
+
+## Actividades completadas
+- [x] Diseñar e implementar el objeto de valor inmutable `Money` (y/o `record`) con validaciones.
+- [x] Implementar las interfaces y estrategias del sistema de pagos aplicando composición sobre herencia.
+- [x] Modelar `OrderStatus` (y clases anidadas si aplica) con comportamiento propio.

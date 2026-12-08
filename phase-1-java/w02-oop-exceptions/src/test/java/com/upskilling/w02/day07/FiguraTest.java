@@ -19,6 +19,7 @@ class FiguraTest {
         //assertEquals(Math.PI, circulo.calcularArea(), 0.0001);
         assertEquals(Math.PI*3.5*3.5, circulo.calcularArea(), 0.0001);
         assertEquals(2.0 * Math.PI*3.5, circulo.calcularPerimetro(), 0.0001);
+
     }
 
     @Test
