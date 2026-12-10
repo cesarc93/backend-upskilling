@@ -125,3 +125,112 @@ Records
 
 ## NOTA FEYNMAN
 Un record es como un recibo impreso: una vez que lo creas con sus datos, ya no se puede tachar ni cambiar, así que cualquier cálculo nuevo genera un recibo distinto. Un enum con comportamiento es como un semáforo inteligente que no solo muestra en qué luz está, sino que también sabe a qué color puede cambiar después. En lugar de que un objeto herede todo de un padre rígido, la composición permite armarlo como piezas de LEGO intercambiables que cumplen un mismo acuerdo (una interfaz), guardando pequeñas estructuras auxiliares adentro cuando solo tienen sentido en ese contexto.
+
+# Día 09
+# 1. Jerarquía de excepciones
+   Las excepciones permiten controlar errores o situaciones inesperadas durante la ejecución de un programa.
+
+En Java, todas las excepciones y errores heredan de Throwable.
+
+Jerarquía principal:
+Throwable
+├── Error (Unchecked)
+└── Exception
+├── RuntimeException (Unchecked)
+└── Otras excepciones (Checked)
+
+
+- Throwable: clase base de todos los errores y excepciones.
+- Error: representa problemas graves de la JVM, generalmente no recuperables. Ejemplo: OutOfMemoryError.
+- Exception: representa situaciones excepcionales que pueden manejarse.
+- RuntimeException: representa errores que ocurren durante la ejecución y que no necesitan declararse ni capturarse obligatoriamente. Ejemplo: NullPointerException.
+
+# 2. try / catch / finally y multi-catch
+Permiten controlar el flujo del programa cuando ocurre una excepción.
+- try: contiene el código que puede generar una excepción.
+- catch: captura y maneja la excepción.
+- finally: ejecuta instrucciones al abandonar el conjunto try-catch, normalmente para realizar tareas de limpieza.
+
+Multi-catch
+Permite capturar diferentes tipos de excepciones en un mismo bloque utilizando |.
+```java
+try {
+    // Operaciones
+} catch (IOException | SQLException e) {
+    System.out.println("Ocurrió un error");
+}
+```
+
+# try-with-resources
+Es una característica de Java que permite cerrar automáticamente los recursos al terminar el bloque try.
+
+Se utiliza con objetos que implementan AutoCloseable.
+
+Ejemplos de recursos:
+- Archivos.
+- Lectores y escritores.
+- Conexiones a bases de datos.
+- Flujos de entrada y salida.
+
+**Métodos importantes:**
+- getCause(): obtiene la causa original.
+- getMessage(): obtiene el mensaje.
+- printStackTrace(): muestra la traza de ejecución.
+- getSuppressed(): obtiene las excepciones suprimidas.
+  No tragar excepciones silenciosamente
+  Consiste en capturar una excepción sin realizar ninguna acción.
+# 4. Excepciones personalizadas y SLF4J
+Excepciones personalizadas
+Son clases creadas por el desarrollador para representar errores específicos de una aplicación.
+
+**Se crean heredando de Exception o RuntimeException.**
+``` java
+public class SaldoInsuficienteException
+        extends Exception {
+
+    public SaldoInsuficienteException(String mensaje) {
+        super(mensaje);
+    }
+}
+```
+**Para lanzar una excepción se utiliza throw:**
+
+```java
+throw new SaldoInsuficienteException(
+    "Saldo insuficiente"
+);
+```
+**Para declarar que un método puede generar una excepción se utiliza throws:**
+```java
+public void retirar(double cantidad)
+        throws SaldoInsuficienteException {
+
+    // Operación
+
+}
+```
+
+**Diferencia entre throw y throws:**
+throw	throws
+Lanza una excepción.	Declara excepciones que puede generar un método.
+Se utiliza dentro del método.	Se utiliza en la declaración del método.
+
+## SLF4J
+Significa Simple Logging Facade for Java.
+
+Es una biblioteca que proporciona una interfaz para registrar eventos, mensajes y errores en aplicaciones Java.
+
+Funciona como una fachada: necesita una implementación compatible, como Logback o Log4j 2.
+
+Niveles de registro:
+| Nivel | Método | Uso |
+|---|---|---|
+| TRACE | `logger.trace()` | Información muy detallada. |
+| DEBUG | `logger.debug()` | Depuración. |
+| INFO | `logger.info()` | Eventos normales e importantes. |
+| WARN | `logger.warn()` | Advertencias. |
+| ERROR | `logger.error()` | Errores. |
+
+
+## Nota tipo Feynman — Día 9
+Manejar errores en un programa es como tener un plan de emergencia cuando algo sale mal en el camino: algunas fallas son previsibles y obligan a detenerse o reaccionar de inmediato, mientras que otras surgen por datos inválidos o estados imposibles. Usar bloques limpios y cerrar automáticamente los recursos abiertos evita dejar puertas abiertas o fugas cuando ocurre un fallo, y nunca ocultar un error en silencio permite saber qué pasó realmente. Registrar lo ocurrido con un sistema de logs y crear avisos de error propios del negocio hace que sea mucho más fácil entender y corregir lo que falló.

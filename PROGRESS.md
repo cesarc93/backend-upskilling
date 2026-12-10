@@ -101,3 +101,14 @@
 - [x] Diseñar e implementar el objeto de valor inmutable `Money` (y/o `record`) con validaciones.
 - [x] Implementar las interfaces y estrategias del sistema de pagos aplicando composición sobre herencia.
 - [x] Modelar `OrderStatus` (y clases anidadas si aplica) con comportamiento propio.
+
+# Progress (day9)
+
+## Objetivo
+- [x] Dominar el manejo de excepciones en Java: jerarquía, *checked* vs. *unchecked*, `try`/`catch`/`finally`, *multi-catch*, `try-with-resources`, excepciones personalizadas, buenas prácticas y *logging* con SLF4J.
+
+## Actividades completadas
+
+- [x] Crear excepciones personalizadas (`InsufficientFundsException`, `InvalidAmountException`, etc.) y refactorizar `BankAccount`.
+- [x] Implementar lector de archivos con `try-with-resources` y registro con SLF4J sin tragar excepciones.
+
