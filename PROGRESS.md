@@ -112,3 +112,9 @@
 - [x] Crear excepciones personalizadas (`InsufficientFundsException`, `InvalidAmountException`, etc.) y refactorizar `BankAccount`.
 - [x] Implementar lector de archivos con `try-with-resources` y registro con SLF4J sin tragar excepciones.
 
+## Día 10
+## Actividades
+- [x] Estudiar teoría (principios SOLID y patrones *Strategy*, *Factory*, *Builder* y *Singleton*) y tomar notas en `docs/notes/w02-notes.md`.
+- [x] Realizar ejercicios o bocetos prácticos aplicando los patrones del día.
+- [ ] Diseñar e implementar el *Library Management System* separando la lógica de dominio de la entrada/salida por consola y aplicando manejo de excepciones.
+- [ ] Escribir y ejecutar pruebas unitarias en JUnit 5 (incluyendo casos de éxito, error y `assertThrows`) hasta alcanzar **≥ 80 % de cobertura en el dominio**.

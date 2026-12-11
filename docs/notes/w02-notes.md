@@ -234,3 +234,24 @@ Niveles de registro:
 
 ## Nota tipo Feynman — Día 9
 Manejar errores en un programa es como tener un plan de emergencia cuando algo sale mal en el camino: algunas fallas son previsibles y obligan a detenerse o reaccionar de inmediato, mientras que otras surgen por datos inválidos o estados imposibles. Usar bloques limpios y cerrar automáticamente los recursos abiertos evita dejar puertas abiertas o fugas cuando ocurre un fallo, y nunca ocultar un error en silencio permite saber qué pasó realmente. Registrar lo ocurrido con un sistema de logs y crear avisos de error propios del negocio hace que sea mucho más fácil entender y corregir lo que falló.
+
+# Día 10
+1. Principios SOLID:
+   Son cinco principios de programación orientada a objetos que permiten desarrollar código más organizado, flexible y fácil de mantener.
+- SRP (Responsabilidad única): cada clase debe tener una responsabilidad específica y una sola razón para cambiar.
+- OCP (Abierto/Cerrado): el código debe permitir agregar nuevas funcionalidades sin modificar constantemente el código existente.
+- LSP (Sustitución de Liskov): las clases hijas deben poder sustituir a sus clases padres sin alterar el funcionamiento esperado.
+- ISP (Segregación de interfaces): las clases no deben implementar métodos que no necesitan; es mejor utilizar interfaces pequeñas y específicas.
+- DIP (Inversión de dependencias): los módulos deben depender de abstracciones y no directamente de implementaciones concretas.
+
+2. Patrones de diseño:
+   Son soluciones reutilizables para problemas comunes durante el desarrollo de software.
+- Strategy (Estrategia): permite intercambiar diferentes algoritmos o comportamientos sin modificar la lógica principal. Ejemplo: diferentes métodos de pago.
+- Factory (Fábrica): centraliza la creación de objetos y evita que el código cliente tenga que conocer todos los detalles de su construcción. Ejemplo: crear diferentes tipos de vehículos.
+- Builder (Constructor): permite construir objetos complejos paso a paso, configurando sus atributos de manera independiente. Ejemplo: configurar una computadora.
+- Singleton (Instancia única): garantiza que una clase tenga una única instancia compartida dentro de un ámbito determinado. Ejemplo: configuración general de una aplicación.
+
+3. Diferencia entre SOLID y patrones de diseño
+- SOLID: proporciona principios y recomendaciones para escribir código de calidad.
+- Patrones de diseño: ofrecen soluciones estructuradas a problemas específicos de programación.
+

@@ -14,3 +14,9 @@ Construí dos jerarquías de dominio dentro de `w02-oop-exceptions`: el módulo 
 
 # Día 9
 **Manejo de excepciones en Java, excepciones personalizadas y logging:** Investigué la jerarquía de excepciones de Java (`Throwable`, `Error`, `Exception` y `RuntimeException`), las diferencias entre *checked* y *unchecked exceptions* y los criterios para elegir cada una. Practiqué el manejo de excepciones mediante `try`, `catch`, `finally` y *multi-catch*, así como la liberación automática de recursos utilizando `try-with-resources` y la interfaz `AutoCloseable`. También aprendí a crear excepciones personalizadas.  Lo que se me complicó fue comprender el funcionamiento del encadenamiento de excepciones, la diferencia entre `throw` y `throws`, y cómo integrar `try-with-resources`, `AutoCloseable` y los bloques `finally` en una misma operación. También tuve algunas dificultades para distinguir cuándo utilizar excepciones verificadas y no verificadas, cómo controlar el flujo de ejecución ante fallos.
+
+# Día 10
+Investigación: Principios SOLID y patrones de diseño
+
+Investigué los cinco principios SOLID (Single Responsibility, Open/Closed, Liskov Substitution, Interface Segregation y Dependency Inversion), comprendiendo su importancia para desarrollar software modular, flexible y fácil de mantener. También analicé ejemplos concretos de cada principio, los problemas que buscan evitar y sus beneficios en el diseño de aplicaciones. Además, investigué los patrones de diseño Strategy, Factory, Builder y Singleton, identificando sus características. 
+
