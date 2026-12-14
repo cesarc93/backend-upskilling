@@ -115,6 +115,13 @@
 ## Día 10
 ## Actividades
 - [x] Estudiar teoría (principios SOLID y patrones *Strategy*, *Factory*, *Builder* y *Singleton*) y tomar notas en `docs/notes/w02-notes.md`.
-- [x] Realizar ejercicios o bocetos prácticos aplicando los patrones del día.
-- [ ] Diseñar e implementar el *Library Management System* separando la lógica de dominio de la entrada/salida por consola y aplicando manejo de excepciones.
-- [ ] Escribir y ejecutar pruebas unitarias en JUnit 5 (incluyendo casos de éxito, error y `assertThrows`) hasta alcanzar **≥ 80 % de cobertura en el dominio**.
+- [x] Escribir y ejecutar pruebas unitarias en JUnit 5 (incluyendo casos de éxito, error y `assertThrows`) hasta alcanzar **≥ 80 % de cobertura en el dominio**.
+
+## Día 11
+## Actividades 
+- [x] Estudiar la jerarquía de *Collections*, `List` (`ArrayList` vs. `LinkedList`), `Iterator` y notación *Big-O*.
+- [x] Implementar `DynamicArray<T>`, realizar el *benchmark* comparativo de `ArrayList` vs. `LinkedList` (`insert`, `get`, `remove`)
+- [x] Resolver 2 problemas *easy* de *arrays* en `katas-dsa/arrays-strings/` y registrarlos en `katas-dsa/README.md`.
+
+## Día 12
+
