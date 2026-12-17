@@ -124,4 +124,9 @@
 - [x] Resolver 2 problemas *easy* de *arrays* en `katas-dsa/arrays-strings/` y registrarlos en `katas-dsa/README.md`.
 
 ## Día 12
+## Objetivo y Actividades
+- [x] Dominar `Set` (`HashSet`, `LinkedHashSet`, `TreeSet`), `Map` (funcionamiento interno de `HashMap`, *buckets*, *resize*, `TreeMap`) y el contrato/implementación de `hashCode` y `equals`.
+- [x] Implementar contador de frecuencia de palabras y detector de duplicados usando `Map` / `Set`.
+- [ ] Implementar **LRU cache** con `LinkedHashMap` y escribir pruebas unitarias en JUnit 5 (*happy path*, evicción/LRU y casos límite/error).
+
 
